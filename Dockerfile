@@ -12,7 +12,11 @@ FROM eclipse-temurin:21-jre
 
 WORKDIR /app
 
-COPY --from=buildstage /app/target/*.jar /app/app.jar
+RUN useradd -r -s /bin/false appuser && mkdir -p /tmp/eventoscl/resumenes && chown -R appuser:appuser /app /tmp/eventoscl
+
+COPY --from=buildstage --chown=appuser:appuser /app/target/eventoscl-0.0.1-SNAPSHOT.jar /app/app.jar
+
+USER appuser
 
 EXPOSE 8002
 

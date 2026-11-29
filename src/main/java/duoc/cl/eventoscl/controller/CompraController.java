@@ -1,5 +1,7 @@
 package duoc.cl.eventoscl.controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +18,12 @@ public class CompraController {
         this.compraService = compraService;
     }
 
-    // Genera tickets. (SEMANA I)
+    @GetMapping 
+    public ResponseEntity<List<Compra>> listarCompras(){
+        return ResponseEntity.ok(compraService.listarCompras());
+    }
+
+    // Genera tickets. (SEMANA VI)
     @PostMapping
     public ResponseEntity<Compra> crearCompra(@RequestBody Compra compra){
         Compra compraGuardada = compraService.guardar(compra);

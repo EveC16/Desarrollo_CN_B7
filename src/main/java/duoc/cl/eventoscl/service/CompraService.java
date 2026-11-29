@@ -20,6 +20,11 @@ public class CompraService {
         this.eventoService = eventoService;
     }
     
+    // Lista de compras disponibles
+    public List<Compra> listarCompras(){
+        return compraRepository.findAll();
+    }
+
     // Guarda nuevas compras
     public Compra guardar(Compra compra){
 
