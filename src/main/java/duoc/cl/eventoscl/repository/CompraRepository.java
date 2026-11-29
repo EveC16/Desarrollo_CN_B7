@@ -17,7 +17,6 @@ public interface CompraRepository extends JpaRepository<Compra, Long>{
             e.id,
             e.nombre,
             e.fechaHora,
-            COUNT(c.id),
             COALESCE(SUM(c.cantidadEntradas), 0L),
             COALESCE(SUM(c.precioTotal), 0)
         )
@@ -33,7 +32,6 @@ public interface CompraRepository extends JpaRepository<Compra, Long>{
             e.id,
             e.nombre,
             e.fechaHora,
-            COUNT(c.id),
             COALESCE(SUM(c.cantidadEntradas), 0L),
             COALESCE(SUM(c.precioTotal), 0)
         )
