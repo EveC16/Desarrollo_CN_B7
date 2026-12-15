@@ -1,7 +1,9 @@
-package duoc.cl.eventoscl.service;
+    package duoc.cl.eventoscl.service;
 
-public interface ProducirMensajeService {
+    public interface ProducirMensajeService {
 
-    void enviarMensaje(String mensaje);
+        void enviarMensaje(String mensaje);
 
-}
+        void enviarObjeto(Object objeto);
+
+    }

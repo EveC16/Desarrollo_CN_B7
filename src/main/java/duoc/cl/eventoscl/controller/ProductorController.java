@@ -4,9 +4,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
+import duoc.cl.eventoscl.dto.ProductoDTO;
 import duoc.cl.eventoscl.dto.UsuarioDTO;
 import duoc.cl.eventoscl.service.ProducirMensajeService;
 
@@ -37,7 +37,5 @@ public class ProductorController {
         producirMensajeService.enviarObjeto(producto);
         return ResponseEntity.ok("Mensaje enviado: " + producto.toString());
     }
-
-   
 
 }

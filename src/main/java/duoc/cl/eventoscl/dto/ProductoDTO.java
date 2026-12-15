@@ -9,7 +9,7 @@ import lombok.ToString;
 @AllArgsConstructor
 @NoArgsConstructor
 @ToString
-public class PruductoDTO {
+public class ProductoDTO {
 
     private Long id;
     private String nombre;
