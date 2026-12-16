@@ -1,5 +1,7 @@
 package duoc.cl.eventoscl.config;
 
+import java.util.Map;
+
 import org.springframework.amqp.core.Binding;
 import org.springframework.amqp.core.BindingBuilder;
 import org.springframework.amqp.core.DirectExchange;
@@ -15,7 +17,12 @@ import org.springframework.context.annotation.Configuration;
 public class RabbitMQConfig {
 
 	public static final String MAIN_QUEUE = "QueueTicket";
+	public static final String DLX_QUEUE = "errorQueue";
+
 	public static final String MAIN_EXCHANGE = "ExchangeTicket";
+	public static final String DLX_EXCHANGE = "errorExchange";
+
+	public static final String DLX_ROUTING_KEY = "errorRouting-key";
 
     @Value("${spring.rabbitmq.host}")
 	private String host;
@@ -51,8 +58,16 @@ public class RabbitMQConfig {
 	@Bean
 	Queue QueueTicket() {
 
-		return new Queue(MAIN_QUEUE, true, false, false, null);
+		return new Queue(MAIN_QUEUE, true, false, false,
+				Map.of("x-dead-letter-exchange", DLX_EXCHANGE, "x-dead-letter-routing-key", DLX_ROUTING_KEY));
         
+	}
+
+	 // Crea la cola de error
+	@Bean
+	Queue dlxQueue() {
+
+		return new Queue(DLX_QUEUE);
 	}
 
     // Crea el exchange
@@ -62,11 +77,25 @@ public class RabbitMQConfig {
 		return new DirectExchange(MAIN_EXCHANGE);
 	}
 
+	// Crea el exchange de error
+	@Bean
+	DirectExchange dlxExchange() {
+
+		return new DirectExchange(DLX_EXCHANGE);
+	}
+
     // Crea binding que conecta la cola con el exchange
 	@Bean
 	Binding binding(Queue QueueTicket, DirectExchange ExchangeTicket) {
 
 		return BindingBuilder.bind(QueueTicket).to(ExchangeTicket).with("");
+	}
+
+	// Crea binding que conecta la cola de error con el exchange de error
+	@Bean
+	Binding dlxBinding() {
+
+		return BindingBuilder.bind(dlxQueue()).to(dlxExchange()).with(DLX_ROUTING_KEY);
 	}
 
 }
